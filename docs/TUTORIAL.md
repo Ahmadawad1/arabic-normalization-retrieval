@@ -391,21 +391,9 @@ Dense retrieval changed more query rankings, but its gains and losses mostly bal
 
 ## 20. Example query behavior
 
-For BM25 query `9952`, the query was:
+**A definition slips off the first page.** Suppose you want a simple explanation of what aspirin is. In the original search, the first result gave the definition. You can find that question under ID `11598` and the definition under passage `9539#0`. The original Arabic question was `ما هو الأَسْبِرِين؟`. After conservative normalization the query became `ما هو الاسبرين؟`, and that definition ranked 18th. A passage titled `تاريخ الأسبرين` (“History of aspirin”, `3406449#18`) rose to first. It was unjudged for this question. Query nDCG@10 fell from 1 to 0.
 
-```text
-ما هي عاصمة استراليا؟
-```
-
-The selected relevant passage moved from rank 53 to rank 1 after conservative normalization. The query received an nDCG@10 gain of `1.0`.
-
-For BM25 query `11598`, the query was:
-
-```text
-ما هو الأَسْبِرِين؟
-```
-
-The selected relevant passage moved from rank 1 to rank 18. The query received an nDCG@10 loss of `1.0`.
+**A flag question moves the answer to the top.** Imagine trying to find out how many colors are on the flag of Lesotho. The question in the study was `كم عدد الوان علم مملكة ليسوتو ؟` (ID `9073`). The judged passage (`9184#3`) lists the three colors using `ألوان`, while the query uses `الوان`. The passage rose from rank 42 to rank 1 and query nDCG@10 rose from 0 to 1. The query stayed identical because the transformations also ran on the passage collection. Folding the passage’s Alef makes the spellings match. Estimating how much that one rule contributed would require a separate comparison.
 
 These rank movements are facts from the saved results. They do not by themselves prove one linguistic cause. A causal explanation requires inspection of the query, relevant passage, competing passages, normalized strings, and term statistics.
 

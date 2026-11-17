@@ -11,7 +11,11 @@ The experiment uses the complete MIRACL Arabic corpus and all 2,896 queries in t
 | BM25 | 0.345234 | 0.360498 | +0.015264 | [0.010742, 0.019882] |
 | Dense | 0.364622 | 0.360294 | -0.004328 | [-0.009548, 0.000777] |
 
-Conservative normalization improved BM25 in this experiment. It did not show a reliable improvement for the dense retriever.
+Conservative normalization improved mean BM25 nDCG@10. The dense model’s interval includes zero. The full development runs tested raw and conservative text for each retriever. The six-preset comparison is available in the smaller train pilot.
+
+Imagine you want to know how many colors are on a flag. You type the Arabic word for “colors” as **الوان**. The page with the answer spells it **ألوان**. Look at the little mark above the first letter. In the question about Lesotho’s flag, the passage listing the three colors was 42nd in the original search. After we applied the spelling rules, it came first.
+
+Sometimes the rules made search worse. For a question asking what aspirin is, the definition dropped from first to 18th. A page about the history of aspirin took its place. [Read both examples](docs/TUTORIAL.md#20-example-query-behavior) or [inspect the saved rankings and passage IDs](results/metrics/failure-analysis.tsv).
 
 ## Conservative normalization
 
@@ -51,6 +55,18 @@ Install the dense dependencies only when you need the dense retriever:
 ```powershell
 uv sync --extra dev --extra dense
 ```
+
+## Try the small example
+
+For a first run with **16 passages and 12 questions**, use the bundled diagnostic from the repository root. This PowerShell example needs the base installation above and downloads neither MIRACL nor a model.
+
+```powershell
+$fixture = 'data/diagnostic'
+$dataset = uv run arabic-retrieval import --name diagnostic --corpus "$fixture/corpus.jsonl" --queries "$fixture/queries.jsonl" --qrels "$fixture/qrels.tsv" --provenance "$fixture/provenance.json" | ConvertFrom-Json
+uv run arabic-retrieval run --dataset $dataset.dataset_id --retrievers bm25 --presets raw conservative --normalization-side both --seed 42
+```
+
+The command prints a run ID, a report path, and two sets of BM25 metrics. These fictional passages let you check the workflow. For the published measurements, open the [full-dev results table](results/metrics/FINAL-REPORT.md).
 
 ## Reproduce the full dataset
 

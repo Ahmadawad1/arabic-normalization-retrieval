@@ -13,4 +13,5 @@ cache/
 *.sqlite-wal
 run.lock
 corpus.jsonl
+!data/diagnostic/corpus.jsonl
 INCOMPLETE
